@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block main %}
+<style>
+    /* General Styles */
+    .inFormBackground {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 80vh;
+        margin: 0;
+    }
+    .inLoginForm {
+        background-color: #2af3e241;
+        backdrop-filter: blur(10px);
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.836);
+        max-width: 500px;
+        width: 100%;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        text-align: center;
+    }
+    h2 {
+        color: brown;
+        font-weight: bold;
+    }
+    .recommendation {
+        margin-top: 20px;
+        padding: 15px;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #000;
+    }
+    .buttons {
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+    }
+    .submit {
+        text-align: center;
+        text-decoration: none;
+        padding: 10px 15px;
+        color: aliceblue;
+        border-radius: 5px;
+        background-color: rgba(13, 14, 14, 0.555);
+        margin: 5px;
+    }
+    .submit:hover {
+        background-color: rgba(13, 14, 14, 0.8);
+    }
+</style>
+
+<div class="inFormBackground">
+    <div class="inLoginForm">
+        <h2>Predicted Land Suitability: <span>{{ outcome }}</span></h2>
+
+        <div class="recommendation">
+            {% if outcome == "Highly Suitable" %}
+                <p><b>✅ Excellent Land for Agriculture</b></p>
+                <p>This land shows optimal conditions for cultivation. Maintain proper irrigation and sustainable practices to maximize yield.</p>
+            {% elif outcome == "Moderate" %}
+                <p><b>⚖️ Moderately Suitable Land</b></p>
+                <p>While this land is usable for agriculture, improvements in water availability, soil enhancement, or reducing degradation risk are advised.</p>
+            {% elif outcome == "Unsuitable" %}
+                <p><b>⚠️ Unsuitable for Agriculture</b></p>
+                <p>The current conditions indicate poor suitability. Consider soil restoration, irrigation improvement, or alternative land use strategies.</p>
+            {% else %}
+                <p>⚠️ Unexpected result. Please try again.</p>
+            {% endif %}
+        </div>
+
+        <div class="buttons">
+            <a class="submit" href="/">Home</a>
+            <a class="submit" href="prediction">Try Again</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

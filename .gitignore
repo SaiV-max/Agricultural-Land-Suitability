@@ -1,0 +1,7 @@
+*.csv
+*.ipynb
+.ipynb_checkpoints/
+__pycache__/
+db.sqlite3
+*.mp4
+*.pdf
